@@ -1,0 +1,118 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Founder's Office Application | Supply Chain and Distribution Growth</title>
+<style>
+:root{--bg:#f6f4ef;--ink:#16201a;--mut:#5d6760;--rule:#d5d9d0;--acc:#1f6b45;--fld:#ecebe3;--t1:#1f6b45;--t2:#a06a12;--t3:#6b6f76}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:860px;margin:0 auto;padding:24px 16px 48px}h1{font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.1;margin:.3em 0 .2em;letter-spacing:-.02em}h1 span{color:var(--acc);display:block}
+h2{font-size:1.35rem;margin:1.6em 0 .5em}h3{margin:0;font-size:1.05rem}p{margin:.4em 0}a{color:var(--acc)}
+.mono,.lbl{font:600 11.5px/1.3 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.07em;color:var(--mut)}
+.top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;border-bottom:2px solid var(--ink);padding-bottom:8px}
+nav{position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--rule);overflow-x:auto;white-space:nowrap}
+nav button{background:none;border:0;border-bottom:3px solid transparent;padding:12px 14px 10px;font:600 14px system-ui;color:var(--mut);cursor:pointer}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--acc)}
+section.p[hidden]{display:none}
+table{width:100%;border-collapse:collapse;font-size:14.5px}th{font:600 11px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);text-align:left;padding:0 8px 6px 0;border-bottom:2px solid var(--ink)}td{padding:8px 8px 8px 0;border-bottom:1px solid var(--rule);vertical-align:top}.tw{overflow-x:auto}
+.box{border-left:4px solid var(--acc);padding:4px 0 4px 14px;margin:12px 0}.warn{background:var(--fld);border:1px solid var(--rule);padding:10px 12px;border-radius:4px;font-size:14.5px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}input,select,textarea{font:inherit;font-size:14.5px;background:#fff;border:1px solid var(--rule);border-radius:4px;padding:7px 9px;color:var(--ink)}input[type=search]{flex:1;min-width:180px}
+.chip{border:1px solid var(--ink);background:none;border-radius:99px;padding:5px 12px;font:600 13px system-ui;cursor:pointer}.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+details{border:1px solid var(--rule);background:#fff;border-radius:6px;margin:10px 0}summary{cursor:pointer;padding:12px 14px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;list-style:none}summary::-webkit-details-marker{display:none}
+.sc{margin-left:auto;font:700 15px ui-monospace,monospace}.tier{font:700 11px ui-monospace,monospace;color:#fff;border-radius:3px;padding:2px 7px}.T1{background:var(--t1)}.T2{background:var(--t2)}.T3{background:var(--t3)}
+.dd{padding:0 14px 14px}dl{display:grid;grid-template-columns:8.5rem 1fr;gap:8px 14px;margin:0}dt{font:600 11px ui-monospace,monospace;text-transform:uppercase;color:var(--acc);padding-top:3px;letter-spacing:.06em}dd{margin:0}ol.q{margin:0;padding-left:1.2em}ol.q li{margin-bottom:6px}
+.fl{font:700 10.5px ui-monospace,monospace;text-transform:uppercase;border:1px solid var(--acc);color:var(--acc);border-radius:3px;padding:1px 5px;margin-right:6px;white-space:nowrap}
+.tr textarea{width:100%;min-height:54px}.tr input,.tr select{width:100%}.hid{display:none!important}
+.bar{height:8px;background:var(--fld);border-radius:4px;overflow:hidden;min-width:80px}.bar i{display:block;height:100%;background:var(--acc)}
+footer{margin-top:40px;border-top:1px solid var(--rule);padding-top:10px}
+@media(max-width:640px){dl{grid-template-columns:1fr}dt{padding-top:6px}}
+@media print{nav,.tools,.noprint{display:none!important}section.p[hidden]{display:block!important}details{break-inside:avoid}details>*{display:block!important}body{background:#fff;font-size:11pt}}
+
+.g{display:grid;gap:12px}.k4{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.c2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.card{background:#fff;border:1px solid var(--rule);border-radius:6px;padding:14px;overflow-x:auto;margin:10px 0}.g .card{margin:0}
+.kpi b{display:block;font:700 20px ui-monospace,Menlo,monospace}.kpi span,.mut,small{color:var(--mut)}small,.mut{font-size:13.5px}.kpi span{font:600 11px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:10px}.row label{display:flex;flex-direction:column;gap:3px;font:600 11px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+input[type=range]{padding:0;width:100%;accent-color:var(--acc)}
+.btn{border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:99px;padding:7px 16px;font:600 13px system-ui;cursor:pointer}.btn.alt{background:none;color:var(--ink)}
+.tag{display:inline-block;font:700 11px ui-monospace,monospace;color:#fff;border-radius:3px;padding:2px 7px;white-space:nowrap}.ok{background:var(--t1)}.wa{background:var(--t2)}.bd{background:var(--ink)}
+.flow{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.flow span{background:var(--fld);border:1px solid var(--rule);padding:4px 10px;border-radius:4px;font-size:13.5px}.flow.new span{border-color:var(--acc)}
+.log li{margin:4px 0;font-size:14px}td,th{white-space:nowrap}td.n,th.n{text-align:right}details p{padding:0 14px}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style></head><body><div class="w">
+<div class="top"><b>School of Future, Kochi</b><span class="mono">Nigel Davis · Founder's Office application · Kuttukaran Group</span></div>
+<h1>Two practical fixes for stock that sits and spares that do not reach workshops<span>Supply Chain Digitisation and Distribution Growth</span></h1>
+<p>Application for the Founder's Office internship (Supply Chain Digitisation and Distribution Growth) at the Kuttukaran Group, through School of Future. Built to be tried, not read.</p>
+<div class="warn"><b>Read this first.</b> Every figure on this site is illustrative demonstration data. None of it is Popular's stock, sales or customer data.</div>
+<nav role="tablist" id="tabs"></nav>
+
+
+<section class="p" id="stock">
+<h2>Branch wise accessory stock</h2><p class="mut">The first problem is simply seeing what sits where, and for how long. Search, filter and sort below.</p>
+<div class="g k4" id="kp"></div><br>
+<div class="card"><div class="row"><label>Search SKU or name<input id="q" placeholder="e.g. speaker or ACC-1007"></label>
+<label>Branch<select id="fb"></select></label><label>Ageing<select id="fa"><option value="">All</option><option value="0">0 to 90 days</option><option value="1">91 to 180 days</option><option value="2">Over 180 days</option></select></label></div><div id="tb"></div></div><br>
+<div class="g c2"><div class="card"><h3>Ageing of stock value</h3><div id="ag"></div></div>
+<div class="card"><h3>Impact estimate (change the assumptions)</h3><div class="row"><label>Requests per month<input type="number" id="i1" value="120"></label><label>Average request value (₹)<input type="number" id="i2" value="8000"></label></div>
+<div class="row"><label>Met by branch transfer: <b id="v3">30</b>%<input type="range" id="i3" min="0" max="80" value="30"></label></div>
+<div class="row"><label>Minutes per request today<input type="number" id="i4" value="25"></label><label>Minutes with the tool<input type="number" id="i5" value="5"></label></div><div id="imp"></div></div></div>
+</section>
+
+<section class="p" id="alloc" hidden>
+<h2>Request an accessory. See what the system would do.</h2><p class="mut">Rule: use the oldest stock in the requesting branch first (FIFO). Next, pull the oldest stock from other branches. Raise a central purchase only for what is left. This changes the live stock on tab 1.</p>
+<div class="card"><div class="row"><label>Requesting branch<select id="rb"></select></label><label>SKU<select id="rs"></select></label><label>Quantity<input type="number" id="rq" value="10" min="1"></label>
+<button class="btn" id="go">Check availability</button><button class="btn alt" id="rst">Reset demo data</button></div><div id="plan"></div></div><br>
+<div class="g c2"><div class="card"><h3>Today (assumed typical flow)</h3><div class="flow"><span>Branch asks</span><span>Call or message</span><span>Manual stock check</span><span>Central purchase</span><span>Wait</span></div><small>Assumption: I would confirm the real flow in the first week of interviews.</small></div>
+<div class="card"><h3>Proposed</h3><div class="flow new"><span>Branch asks</span><span>Network stock check</span><span>FIFO transfer</span><span>Purchase only the gap</span></div><small>Transfer cost ₹40 per unit, transfer 2 days, purchase 6 days. All assumed.</small></div></div>
+<div class="card" style="margin-top:14px"><h3>Request log</h3><ul class="log" id="lg"><li class="mut">No requests yet.</li></ul></div>
+</section>
+
+<section class="p" id="dist" hidden>
+<h2>Independent workshop market potential</h2><p class="mut">Penetration is current monthly sales divided by estimated potential. Set the target and see where the revenue gap sits.</p>
+<div class="card"><div class="row"><label style="min-width:260px">Penetration target: <b id="tv">40</b>%<input type="range" id="tg" min="10" max="80" value="40"></label></div><div id="dk" class="g k4"></div></div><br>
+<div class="card"><div id="dt"></div><small>Potential = workshops × assumed monthly parts spend per workshop. Both are placeholders. Real potential needs a workshop survey and billing data.</small></div><br>
+<div class="g c2"><div class="card"><h3>Retail outlet inventory check</h3><div class="row"><label>Territory<select id="ot"></select></label></div><div id="ol"></div><small>Cover is days of sales held. Under 20 days risks lost sales. Over 90 days risks ageing.</small></div>
+<div class="card"><h3>Sales improvement plan</h3><div id="st"></div><div class="bar" style="margin-top:10px"><i id="sp" style="width:0"></i></div><small id="spt"></small></div></div>
+</section>
+
+<section class="p" id="road" hidden><h2>Eight weeks</h2><p class="mut">Open a week for deliverables and how I would know it worked.</p><div id="rd"></div></section>
+
+</div>
+<script>
+const $=s=>document.querySelector(s),inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const tabs=[['stock','1. Stock visibility'],['alloc','2. Allocate and transfer'],['dist','3. Distribution growth'],['road','4. Eight week plan']],nav=document.getElementById('tabs');
+function sel(id){document.querySelectorAll('section.p').forEach(s=>s.hidden=s.id!=id);[...nav.children].forEach((b,i)=>b.setAttribute('aria-selected',tabs[i][0]==id));scrollTo(0,0)}
+tabs.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t[1];b.setAttribute('role','tab');b.setAttribute('aria-selected',i==0);b.onclick=()=>sel(t[0]);nav.appendChild(b)});
+const BR=['Kochi','Thrissur','Kozhikode','Trivandrum'];
+const SK=[['ACC-1001','Mud flap set',1200],['ACC-1002','Seat cover premium',4800],['ACC-1003','3D floor mat',3200],['ACC-1004','Body cover',1500],['ACC-1005','Sun film kit',2600],['ACC-1006','Bumper corner guard',650],['ACC-1007','Music system 2 DIN',9500],['ACC-1008','Dual cone speaker',2100],['ACC-1009','Reverse camera',3400],['ACC-1010','Alloy wheel cap set',900],['ACC-1011','Roof carrier',6200],['ACC-1012','Freshener kit',400]];
+let inv=[];function seed(){let s=7;const r=()=>(s=(s*9301+49297)%233280)/233280;inv=[];SK.forEach((k,i)=>BR.forEach((b,j)=>{const n=1+Math.floor(r()*2);for(let m=0;m<n;m++){if(r()<.2)continue;inv.push({s:k[0],b,q:2+Math.floor(r()*14),a:Math.floor(5+r()*(i%3==0?330:200))})}}))}
+seed();const price=id=>SK.find(k=>k[0]==id)[2],name=id=>SK.find(k=>k[0]==id)[1],bk=a=>a>180?2:a>90?1:0,bl=['0 to 90 days','91 to 180 days','Over 180 days'],bc=['ok','wa','bd'];
+BR.forEach(b=>{['#fb','#rb'].forEach(x=>$(x).add(new Option(b,b)))});$('#fb').insertAdjacentHTML('afterbegin','<option value="">All branches</option>');$('#fb').value='';SK.forEach(k=>$('#rs').add(new Option(k[0]+' '+k[1],k[0])));
+function render(){const tot=inv.reduce((a,x)=>a+x.q*price(x.s),0),b=[0,0,0];inv.forEach(x=>b[bk(x.a)]+=x.q*price(x.s));
+$('#kp').innerHTML=[['Stock value',inr(tot)],['Units',inv.reduce((a,x)=>a+x.q,0)],['Over 180 days',inr(b[2])],['Share aged',(tot?b[2]/tot*100:0).toFixed(1)+'%']].map(k=>`<div class="card kpi"><b>${k[1]}</b><span>${k[0]}</span></div>`).join('');
+$('#ag').innerHTML=b.map((v,i)=>`<p style="margin:8px 0 3px">${bl[i]} <b>${inr(v)}</b></p><div class="bar"><i style="width:${tot?v/tot*100:0}%;background:var(--${['t1','t2','ink'][i]})"></i></div>`).join('');
+const q=$('#q').value.toLowerCase(),fb=$('#fb').value,fa=$('#fa').value;let rows=SK.map(k=>{const it=inv.filter(x=>x.s==k[0]);return{k,it,by:BR.map(z=>it.filter(x=>x.b==z).reduce((a,x)=>a+x.q,0)),old:it.length?Math.max(...it.map(x=>x.a)):0}}).filter(r=>(!q||(r.k[0]+r.k[1]).toLowerCase().includes(q))&&(!fb||r.it.some(x=>x.b==fb))&&(fa===''||r.it.some(x=>bk(x.a)==fa)));
+$('#tb').innerHTML=`<table><tr><th>SKU</th><th>Item</th>${BR.map(z=>`<th class=n>${z}</th>`).join('')}<th class=n>Oldest (days)</th><th>Status</th></tr>${rows.map(r=>`<tr><td>${r.k[0]}</td><td>${r.k[1]}</td>${r.by.map(v=>`<td class=n>${v}</td>`).join('')}<td class=n>${r.old||'-'}</td><td>${r.old?`<span class="tag ${bc[bk(r.old)]}">${bl[bk(r.old)]}</span>`:'<span class="tag bd">No stock</span>'}</td></tr>`).join('')||'<tr><td colspan=8>No SKU matches these filters.</td></tr>'}</table>`;impact()}
+function impact(){const n=+$('#i1').value||0,v=+$('#i2').value||0,t=$('#i3').value/100,m1=+$('#i4').value||0,m2=+$('#i5').value||0;$('#v3').textContent=$('#i3').value;
+const av=n*v*t,hr=n*Math.max(0,m1-m2)/60,aged=inv.filter(x=>bk(x.a)==2).reduce((a,x)=>a+x.q*price(x.s),0);
+$('#imp').innerHTML=`<table><tr><td>Central purchase avoided each month</td><td class=n><b>${inr(av)}</b></td></tr><tr><td>Staff hours saved each month</td><td class=n><b>${hr.toFixed(0)} h</b></td></tr><tr><td>Aged stock (demo) that transfers could move first</td><td class=n><b>${inr(aged)}</b></td></tr></table><small>Illustrative arithmetic: requests × value × transfer share, and requests × minutes saved.</small>`}
+['q','fb','fa','i1','i2','i3','i4','i5'].forEach(i=>$('#'+i).oninput=render);
+let log=[];$('#go').onclick=()=>{const b=$('#rb').value,s=$('#rs').value;let need=Math.max(1,+$('#rq').value|0),st=need,steps=[];
+const take=(list,lab)=>{list.sort((x,y)=>y.a-x.a);for(const x of list){if(!need)break;if(!x.q)continue;const t=Math.min(x.q,need);steps.push({lab,from:x.b,t,age:x.a,x});need-=t}};
+take(inv.filter(x=>x.s==s&&x.b==b),'Use own stock');take(inv.filter(x=>x.s==s&&x.b!=b),'Transfer in');
+const tr=steps.filter(z=>z.lab=='Transfer in').reduce((a,z)=>a+z.t,0),own=steps.filter(z=>z.lab=='Use own stock').reduce((a,z)=>a+z.t,0);
+$('#plan').innerHTML=`<table><tr><th>Step</th><th>From</th><th class=n>Units</th><th class=n>Batch age</th><th>Time</th></tr>${steps.map(z=>`<tr><td>${z.lab}</td><td>${z.from}</td><td class=n>${z.t}</td><td class=n>${z.age} days</td><td>${z.lab=='Use own stock'?'Same day':'2 days'}</td></tr>`).join('')}${need?`<tr><td>Central purchase</td><td>Supplier</td><td class=n>${need}</td><td class=n>new</td><td>6 days</td></tr>`:''}</table><p><b>${st-need} of ${st}</b> units met from existing stock. Transfer cost ${inr(tr*40)}. Purchase avoided ${inr((st-need)*price(s))}.</p><button class="btn" id="ok">Confirm and update stock</button>`;
+$('#ok').onclick=()=>{steps.forEach(z=>z.x.q-=z.t);inv=inv.filter(x=>x.q>0);if(!steps.length&&!need){}const mid=inr((st-need)*price(s));log.unshift(`${b} asked for ${st} × ${name(s)}: ${own} own, ${tr} transferred, ${need} to purchase. Purchase avoided ${mid}.`);$('#lg').innerHTML=log.map(l=>`<li>${l}</li>`).join('');$('#plan').innerHTML='<p class="tag ok">Stock updated. Check tab 1.</p>';render()}};
+$('#rst').onclick=()=>{seed();log=[];$('#lg').innerHTML='<li class="mut">No requests yet.</li>';$('#plan').innerHTML='';render()};
+const TR=[['Ernakulam',420,38000,2.6e6,4],['Thrissur',310,36000,2.2e6,3],['Kozhikode',380,34000,1.9e6,4],['Thiruvananthapuram',350,40000,1.7e6,3],['Kollam',210,32000,1.3e6,2],['Kannur',190,33000,0.9e6,2]];
+function dist(){const t=$('#tg').value/100;$('#tv').textContent=$('#tg').value;let rows=TR.map(r=>{const pot=r[1]*r[2],pen=r[3]/pot,gap=Math.max(0,t*pot-r[3]);return{r,pot,pen,gap}}).sort((a,b)=>b.gap-a.gap);
+const P=rows.reduce((a,x)=>a+x.pot,0),S=rows.reduce((a,x)=>a+x.r[3],0),G=rows.reduce((a,x)=>a+x.gap,0);
+$('#dk').innerHTML=[['Estimated potential / month',inr(P)],['Current sales / month',inr(S)],['Overall penetration',(S/P*100).toFixed(1)+'%'],['Gap to target / month',inr(G)]].map(k=>`<div class="kpi"><b>${k[1]}</b><span>${k[0]}</span></div>`).join('');
+$('#dt').innerHTML=`<table><tr><th>Territory</th><th class=n>Workshops</th><th class=n>Potential</th><th class=n>Sales</th><th>Penetration</th><th class=n>Gap to target</th><th>Priority</th></tr>${rows.map((x,i)=>`<tr><td>${x.r[0]}</td><td class=n>${x.r[1]}</td><td class=n>${inr(x.pot)}</td><td class=n>${inr(x.r[3])}</td><td><div class="bar"><i style="width:${Math.min(100,x.pen*100)}%"></i></div>${(x.pen*100).toFixed(1)}%</td><td class=n>${inr(x.gap)}</td><td><span class="tag ${x.gap==0?'ok':i<2?'bd':'wa'}">${x.gap==0?'At target':i<2?'Focus now':'Next'}</span></td></tr>`).join('')}</table>`}
+$('#tg').oninput=dist;TR.forEach(r=>$('#ot').add(new Option(r[0],r[0])));
+function outlets(){const t=TR.find(r=>r[0]==$('#ot').value),i=TR.indexOf(t);let s=i*13+5;const r=()=>(s=(s*9301+49297)%233280)/233280;
+$('#ol').innerHTML=`<table><tr><th>Outlet</th><th class=n>Stock value</th><th class=n>Cover (days)</th><th class=n>Core SKUs out of 10</th><th>Read</th></tr>${Array.from({length:t[4]},(_,k)=>{const c=Math.round(10+r()*110),o=Math.floor(r()*5),v=c*9000+r()*2e5;return`<tr><td>${t[0]} outlet ${k+1}</td><td class=n>${inr(v)}</td><td class=n>${c}</td><td class=n>${o}</td><td><span class="tag ${c<20||o>3?'bd':c>90?'wa':'ok'}">${c<20||o>3?'Lost sales risk':c>90?'Ageing risk':'Healthy'}</span></td></tr>`}).join('')}</table>`}
+$('#ot').onchange=outlets;
+const ST=[['Visit lapsed workshops first','Territory sales exec','Workshops reactivated'],['Fix core SKU availability at outlets','Outlet managers','Core SKUs out per outlet'],['Fortnightly price and scheme message on WhatsApp','Sales coordinator','Reorders per message'],['Credit terms review for top 20 workshops','Finance with founder','Days to pay, reorder rate'],['Link workshops to the e commerce platform','Digital lead','Orders placed online'],['Weekly gap review per territory','Founders office team','Penetration vs target']];
+$('#st').innerHTML=ST.map((s,i)=>`<div style="margin-bottom:9px"><b>${s[0]}</b><br><small>${s[1]}. Measure: ${s[2]}.</small><br><select data-i="${i}"><option>Not started</option><option>In progress</option><option>Done</option></select></div>`).join('');
+document.querySelectorAll('#st select').forEach(e=>e.onchange=()=>{const v=[...document.querySelectorAll('#st select')].reduce((a,x)=>a+x.selectedIndex,0);$('#sp').style.width=v/12*100+'%';$('#spt').textContent=Math.round(v/12*100)+'% of plan executed (demo tracker)'});
+const RD=[['Week 1: Understand the flow','Map how a branch accessory request really moves. Interview branch and warehouse staff.','Process map, 8 interview notes','Founder confirms the map is accurate'],['Week 2: Audit the stock','Count a sample of accessory SKUs at two branches against system records.','Audit sheet with gap list','Record accuracy known for the sample'],['Week 3: Clean the data','Fix SKU codes, add received dates, set ageing buckets.','Clean SKU master, ageing report','Every audited SKU has a batch date'],['Week 4: Build the first tool','Shared stock view and the FIFO and transfer rule in a simple sheet or lightweight app.','Working prototype','Branches can answer stock questions without calling'],['Week 5: Size the market','Build the workshop list per territory and estimate potential from a short survey and billing history.','Territory potential file','Potential per territory with stated assumptions'],['Week 6: Pilot','Run the transfer rule at two branches for real requests.','Pilot log','Share of requests met by transfer, time per request'],['Week 7: Sales push','Visit the two highest gap territories with a call list and offer.','Visit log, reactivation list','Workshops reactivated, orders from visits'],['Week 8: Measure and hand over','Compare before and after and write a one page recommendation.','Impact summary and handover note','Aged stock moved, hours saved, penetration change']];
+$('#rd').innerHTML=RD.map(r=>`<details><summary>${r[0]}</summary><p>${r[1]}</p><p><b>Deliverable:</b> ${r[2]}<br><b>Success indicator:</b> ${r[3]}</p></details>`).join('')+'<p class="mut">Targets are set with the founder in week one, once real baselines are known.</p>';
+render();dist();outlets();
+</script></body></html>
